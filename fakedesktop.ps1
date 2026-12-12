@@ -13,7 +13,7 @@ $b.Save($p)
 $g.Dispose(); $b.Dispose()
 # Mettre le screenshot en fond d'ecran
 $wp = Add-Type -MemberDefinition '[DllImport("user32.dll",CharSet=CharSet.Auto)]public static extern int SystemParametersInfo(int a,int b,string c,int d);' -Name 'WP' -PassThru
-$wp::SystemParametersInfo(0x14,0,$p,3)
+[void]$wp::SystemParametersInfo(0x14,0,$p,3)
 # Cacher les icones du bureau via registre
 Set-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name HideIcons -Value 1
 # Redemarrer le shell proprement
