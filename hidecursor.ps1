@@ -10,5 +10,5 @@ $ids = @(32512,32513,32514,32515,32516,32631,32640,32641,32642,32643,32644,32645
 foreach($id in $ids) {
     $cur = $t::CreateCursor([IntPtr]::Zero, 0, 0, 1, 1, $and, $xor)
     $copy = $t::CopyIcon($cur)
-    $t::SetSystemCursor($copy, $id)
+    [void]$t::SetSystemCursor($copy, $id)
 }
